@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILAR PKBM Ar-Raudhah</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f2f6f4;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#0f4d3a,#1b7a5a);
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+header img{
+  width:70px;
+  display:block;
+  margin:0 auto 10px;
+}
+
+header h1{
+  margin:0;
+  font-size:22px;
+}
+
+.container{
+  padding:20px;
+  max-width:600px;
+  margin:auto;
+}
+
+select{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+/* CARD */
+.card{
+  background:white;
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:scale(1.02);
+}
+
+.card h3{
+  margin:0;
+  color:#1b7a5a;
+}
+
+.card p{
+  margin:5px 0 0;
+  font-size:14px;
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="https://i.ibb.co.com/hRVp3h69/Whats-App-Image-2026-01-30-at-08-29-04.jpg">
+  <h1>SILAR PKBM Ar Raudhah</h1>
+</header>
+
+<div class="container">
+
+  <select id="jenjang" onchange="updateKelas()">
+    <option value="">Pilih Jenjang</option>
+    <option value="A">Paket A</option>
+    <option value="B">Paket B</option>
+    <option value="C">Paket C</option>
+  </select>
+
+  <select id="kelas" onchange="updateMapel()">
+    <option value="">Pilih Kelas</option>
+  </select>
+
+  <select id="mapel" onchange="tampilkanMateri()">
+    <option value="">Pilih Mata Pelajaran</option>
+  </select>
+
+  <div id="hasil"></div>
+
+</div>
+
+<script>
+
+const dataMapel = {
+  A: ["Bahasa Indonesia","Matematika"],
+  B: ["Bahasa Indonesia","Matematika","IPA"],
+  C: ["Bahasa Indonesia","Matematika","Ekonomi"]
+};
+
+function updateKelas(){
+  const jenjang = document.getElementById("jenjang").value;
+  const kelas = document.getElementById("kelas");
+  kelas.innerHTML = "<option value=''>Pilih Kelas</option>";
+
+  if(jenjang === "A"){
+    kelas.innerHTML += "<option>4</option><option>5</option><option>6</option>";
+  }
+  if(jenjang === "B"){
+    kelas.innerHTML += "<option>7</option><option>8</option><option>9</option>";
+  }
+  if(jenjang === "C"){
+    kelas.innerHTML += "<option>10</option><option>11</option><option>12</option>";
+  }
+
+  document.getElementById("mapel").innerHTML = "<option value=''>Pilih Mata Pelajaran</option>";
+  document.getElementById("hasil").innerHTML = "";
+}
+
+function updateMapel(){
+  const jenjang = document.getElementById("jenjang").value;
+  const mapel = document.getElementById("mapel");
+
+  mapel.innerHTML = "<option value=''>Pilih Mata Pelajaran</option>";
+
+  if(dataMapel[jenjang]){
+    dataMapel[jenjang].forEach(m=>{
+      mapel.innerHTML += `<option>${m}</option>`;
+    });
+  }
+
+  document.getElementById("hasil").innerHTML = "";
+}
+
+function tampilkanMateri(){
+  const jenjang = document.getElementById("jenjang").value;
+  const kelas = document.getElementById("kelas").value;
+  const mapel = document.getElementById("mapel").value;
+
+  if(!jenjang || !kelas || !mapel) return;
+
+  const hasil = document.getElementById("hasil");
+
+  hasil.innerHTML = `
+    <div class="card" onclick="location.href='2.1.1.halamanmateri.html'">
+      <h3>${mapel}</h3>
+      <p>Paket ${jenjang} - Kelas ${kelas}</p>
+      <p>Klik untuk membuka materi</p>
+    </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>

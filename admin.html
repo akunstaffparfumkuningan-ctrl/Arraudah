@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Guru - SILAR PKBM Ar-Raudhoh</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  display:flex;
+  background:#f4f7f6;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#0f4d3a;
+  color:white;
+  height:100vh;
+  padding:20px 15px;
+  position:fixed;
+  overflow:auto;
+}
+
+.sidebar img{
+  width:70px;
+  display:block;
+  margin:auto;
+}
+
+.sidebar h3{
+  text-align:center;
+  margin:10px 0 20px;
+  font-size:16px;
+}
+
+.sidebar ul{
+  list-style:none;
+  padding:0;
+}
+
+.sidebar ul li{
+  padding:10px;
+  margin:5px 0;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.sidebar ul li:hover{
+  background:#1b7a5a;
+}
+
+/* MAIN */
+.main{
+  margin-left:240px;
+  padding:20px;
+  flex:1;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  margin-top:10px;
+  padding:8px 12px;
+  background:#1b7a5a;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+button:hover{
+  background:#0f4d3a;
+}
+
+.delete-btn{
+  background:red;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+
+table th, table td{
+  border:1px solid #ddd;
+  padding:8px;
+  font-size:13px;
+  text-align:center;
+}
+
+table th{
+  background:#1b7a5a;
+  color:white;
+}
+
+@media(max-width:768px){
+  body{flex-direction:column;}
+  .sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+  }
+  .main{
+    margin-left:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <img src="https://i.ibb.co.com/hRVp3h69/Whats-App-Image-2026-01-30-at-08-29-04.jpg">
+  <h3>Admin Guru<br>SILAR<br>PKBM Ar-Raudah</h3>
+
+  <ul>
+    <li onclick="showMenu('dashboard')">Dashboard</li>
+    <li onclick="showMenu('upload')">Upload Materi</li>
+    <li onclick="showMenu('siswa')">Data Siswa</li>
+    <li onclick="showMenu('guru')">Data Guru</li>
+    <li onclick="showMenu('rombel')">Data Rombel</li>
+    <li onclick="showMenu('ujian')">Kelola E-Ujian</li>
+    <li onclick="showMenu('perpus')">Kelola E-Perpus</li>
+    <li onclick="showMenu('pengaturan')">Pengaturan</li>
+  </ul>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="menu">
+  <div class="card">
+    <h2>Dashboard</h2>
+    <p>Total Siswa : <span id="totalSiswa">0</span></p>
+    <p>Total Guru : <span id="totalGuru">0</span></p>
+  </div>
+</div>
+
+<!-- UPLOAD -->
+<div id="upload" class="menu" style="display:none;">
+  <div class="card">
+    <h2>Upload Materi</h2>
+    <input type="text" placeholder="Judul Materi">
+    <input type="text" placeholder="Link Materi">
+    <textarea placeholder="Deskripsi"></textarea>
+    <button>Upload</button>
+  </div>
+</div>
+
+<!-- SISWA -->
+<div id="siswa" class="menu" style="display:none;">
+  <div class="card">
+    <h2>Tambah Siswa</h2>
+    <input type="text" id="nis" placeholder="NIS">
+    <input type="text" id="namaSiswa" placeholder="Nama">
+    <input type="text" id="jenjang" placeholder="Jenjang">
+    <input type="text" id="kelas" placeholder="Kelas">
+    <button onclick="tambahSiswa()">Tambah</button>
+  </div>
+
+  <div class="card">
+    <h2>Data Siswa</h2>
+    <table id="tabelSiswa">
+      <tr>
+        <th>NIS</th>
+        <th>Nama</th>
+        <th>Jenjang</th>
+        <th>Kelas</th>
+        <th>Aksi</th>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- GURU -->
+<div id="guru" class="menu" style="display:none;">
+  <div class="card">
+    <h2>Tambah Guru</h2>
+    <input type="text" id="nip" placeholder="NIP">
+    <input type="text" id="namaGuru" placeholder="Nama">
+    <input type="text" id="mapelGuru" placeholder="Mapel">
+    <button onclick="tambahGuru()">Tambah</button>
+  </div>
+
+  <div class="card">
+    <h2>Data Guru</h2>
+    <table id="tabelGuru">
+      <tr>
+        <th>NIP</th>
+        <th>Nama</th>
+        <th>Mapel</th>
+        <th>Aksi</th>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ROMBEL -->
+<div id="rombel" class="menu" style="display:none;">
+  <div class="card">
+    <h2>Data Rombel</h2>
+    <p>Paket B - Kelas 7 (25 siswa)</p>
+    <p>Paket C - Kelas 10 (30 siswa)</p>
+  </div>
+</div>
+
+<!-- UJIAN -->
+<div id="ujian" class="menu" style="display:none;">
+  <div class="card">
+    <h2>Kelola E-Ujian</h2>
+    <button>Buat Soal</button>
+    <button>Lihat Hasil</button>
+  </div>
+</div>
+
+<!-- PERPUS -->
+<div id="perpus" class="menu" style="display:none;">
+  <div class="card">
+    <h2>Kelola E-Perpus</h2>
+    <button>Tambah Buku</button>
+    <button>Data Buku</button>
+  </div>
+</div>
+
+<!-- PENGATURAN -->
+<div id="pengaturan" class="menu" style="display:none;">
+  <div class="card">
+    <h2>Pengaturan</h2>
+    <input type="text" placeholder="Nama Guru">
+    <input type="password" placeholder="Ganti Password">
+    <button>Simpan</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showMenu(menuId){
+  document.querySelectorAll(".menu").forEach(menu=>{
+    menu.style.display="none";
+  });
+  document.getElementById(menuId).style.display="block";
+}
+
+/* SISWA */
+function tambahSiswa(){
+  let nis = document.getElementById("nis").value;
+  let nama = document.getElementById("namaSiswa").value;
+  let jenjang = document.getElementById("jenjang").value;
+  let kelas = document.getElementById("kelas").value;
+
+  if(nis==""||nama=="") return alert("Lengkapi data!");
+
+  let table = document.getElementById("tabelSiswa");
+  let row = table.insertRow();
+  row.innerHTML = `
+    <td>${nis}</td>
+    <td>${nama}</td>
+    <td>${jenjang}</td>
+    <td>${kelas}</td>
+    <td><button class="delete-btn" onclick="hapusRow(this)">Hapus</button></td>
+  `;
+
+  updateStat();
+}
+
+/* GURU */
+function tambahGuru(){
+  let nip = document.getElementById("nip").value;
+  let nama = document.getElementById("namaGuru").value;
+  let mapel = document.getElementById("mapelGuru").value;
+
+  if(nip==""||nama=="") return alert("Lengkapi data!");
+
+  let table = document.getElementById("tabelGuru");
+  let row = table.insertRow();
+  row.innerHTML = `
+    <td>${nip}</td>
+    <td>${nama}</td>
+    <td>${mapel}</td>
+    <td><button class="delete-btn" onclick="hapusRow(this)">Hapus</button></td>
+  `;
+
+  updateStat();
+}
+
+function hapusRow(btn){
+  btn.parentElement.parentElement.remove();
+  updateStat();
+}
+
+function updateStat(){
+  document.getElementById("totalSiswa").innerText =
+    document.getElementById("tabelSiswa").rows.length -1;
+
+  document.getElementById("totalGuru").innerText =
+    document.getElementById("tabelGuru").rows.length -1;
+}
+</script>
+
+</body>
+</html>

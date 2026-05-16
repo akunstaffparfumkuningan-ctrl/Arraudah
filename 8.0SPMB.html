@@ -1,0 +1,180 @@
+<style>
+body{
+font-family:Arial, sans-serif;
+margin:0;
+}
+
+.hero{
+background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+padding:120px 20px;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+background:#41b308;
+color:rgb(8, 0, 0);
+padding:12px 25px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.section{
+padding:60px 20px;
+text-align:center;
+}
+
+.program{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card{
+background:white;
+border:1px solid #ddd;
+padding:20px;
+width:250px;
+border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.steps{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.step{
+width:200px;
+background:#f5f5f5;
+padding:20px;
+border-radius:8px;
+}
+
+.footer{
+background:#222;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+@media(max-width:768px){
+
+.program{
+flex-direction:column;
+align-items:center;
+}
+
+.steps{
+flex-direction:column;
+align-items:center;
+}
+
+.hero h1{
+font-size:28px;
+}
+
+}
+</style>
+
+<!-- HERO -->
+
+<div class="hero">
+<h1>SPMB PKBM AR-RAUDHAH</h1>
+<p>Penerimaan Peserta Didik Baru Paket A, Paket B, dan Paket C</p>
+
+<a class="btn" href="#daftar">DAFTAR SEKARANG</a>
+</div>
+
+<!-- PROGRAM -->
+
+<div class="section">
+<h2>Program Pendidikan</h2>
+
+<div class="program">
+
+<div class="card">
+<h3>Paket A</h3>
+<p>Setara Sekolah Dasar (SD)</p>
+</div>
+
+<div class="card">
+<h3>Paket B</h3>
+<p>Setara Sekolah Menengah Pertama (SMP)</p>
+</div>
+
+<div class="card">
+<h3>Paket C</h3>
+<p>Setara Sekolah Menengah Atas (SMA)</p>
+</div>
+
+</div>
+</div>
+
+<!-- ALUR PENDAFTARAN -->
+
+<div class="section" style="background:#f0f0f0">
+
+<h2>Alur Pendaftaran</h2>
+
+<div class="steps">
+
+<div class="step">
+<h3>1</h3>
+<p>Mengisi Formulir Pendaftaran</p>
+</div>
+
+<div class="step">
+<h3>2</h3>
+<p>Melengkapi Berkas Persyaratan</p>
+</div>
+
+<div class="step">
+<h3>3</h3>
+<p>Verifikasi Data</p>
+</div>
+
+<div class="step">
+<h3>4</h3>
+<p>Resmi Menjadi Peserta Didik</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PENDAFTARAN -->
+
+<div class="section" id="daftar">
+
+<h2>Pendaftaran</h2>
+
+<p>Silakan klik tombol di bawah untuk mengisi formulir pendaftaran.</p>
+
+<a class="btn" href="#">ISI FORMULIR PENDAFTARAN</a>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+<p>PKBM AR-RAUDHAH</p>
+<p>Dusun Pon RT 004 / RW 002 Desa Ciniru Kecamatan Jalaksana Kabupaten Kuningan 45554</p>
+<p>WhatsApp: 0812-2191-9404</p>
+</div>

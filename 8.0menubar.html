@@ -1,0 +1,146 @@
+<style>
+
+.pkbm-menu{
+position:sticky;
+top:0;
+background:#41b308;
+z-index:999;
+font-family:Arial;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+.pkbm-container{
+max-width:1200px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.menu-links{
+display:flex;
+}
+
+.menu-links a{
+color:white;
+padding:14px 18px;
+text-decoration:none;
+display:block;
+font-size:15px;
+}
+
+.menu-links a:hover{
+background:#f4b400;
+color:black;
+}
+
+/* dropdown */
+
+.dropdown{
+position:relative;
+}
+
+.dropdown-content{
+position:absolute;
+background:white;
+min-width:180px;
+display:none;
+box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a{
+color:black;
+padding:10px 14px;
+display:block;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+}
+
+/* tombol mobile */
+
+.menu-toggle{
+display:none;
+font-size:22px;
+color:white;
+padding:14px 18px;
+cursor:pointer;
+}
+
+/* responsive */
+
+@media(max-width:768px){
+
+.menu-links{
+display:none;
+flex-direction:column;
+width:100%;
+}
+
+.menu-links.show{
+display:flex;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.pkbm-container{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.dropdown-content{
+position:static;
+box-shadow:none;
+}
+
+}
+
+</style>
+
+
+<div class="pkbm-menu">
+
+<div class="pkbm-container">
+
+<div class="menu-toggle" onclick="toggleMenu()">☰ Menu</div>
+
+<div class="menu-links" id="menuLinks">
+
+<a href="/">Home</a>
+
+<div class="dropdown">
+<a href="https://pkbmarraudhahkng.blogspot.com/p/body-margin0-font-familyarial-sans.html">Profil ▾</a>
+<div class="dropdown-content">
+<a href="https://pkbmarraudhahkng.blogspot.com/p/body-margin0-font-familyarial-sans.html">Profil Sekolah</a>
+<a href="/p/visi-misi.html">Profil Guru</a>
+<a href="/p/struktur.html">Struktur Organisasi</a>
+</div>
+</div>
+
+<div class="dropdown">
+<a href="#">Program ▾</a>
+<div class="dropdown-content">
+<a href="/search/label/Paket A">Paket A</a>
+<a href="/search/label/Paket B">Paket B</a>
+<a href="/search/label/Paket C">Paket C</a>
+</div>
+</div>
+
+<a href="/search/label/Berita">Berita</a>
+<a href="/search/label/Galeri">Galeri</a>
+<a href="/p/kontak.html">Kontak</a>
+<a href="https://pkbmarraudhahkng.blogspot.com/p/body-font-familyarial-sans-serif-margin0.html">SPMB</a>
+</div>
+</div>
+</div>
+
+
+<script>
+function toggleMenu(){
+var x=document.getElementById("menuLinks");
+x.classList.toggle("show");
+}
+</script>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Perpustakaan SILAR PKBM Ar-Raudhoh</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f4f7f6;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#0f4d3a,#1b7a5a);
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+header img{
+  width:70px;
+  margin-bottom:10px;
+}
+
+header h1{
+  margin:0;
+  font-size:22px;
+}
+
+/* CONTAINER */
+.container{
+  padding:20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+/* SEARCH */
+.search-box{
+  margin-bottom:20px;
+}
+
+.search-box input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+
+/* CATEGORY */
+.category{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  margin-bottom:20px;
+}
+
+.category button{
+  padding:10px 15px;
+  border:none;
+  border-radius:20px;
+  background:#1b7a5a;
+  color:white;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.category button.active{
+  background:#0f4d3a;
+}
+
+/* BOOK GRID */
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+}
+
+.book-card{
+  background:white;
+  border-radius:10px;
+  padding:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:.2s;
+  text-align:center;
+}
+
+.book-card:hover{
+  transform:scale(1.05);
+}
+
+.book-card img{
+  width:80px;
+  margin-bottom:10px;
+}
+
+.book-card h4{
+  margin:5px 0;
+  font-size:14px;
+  color:#1b7a5a;
+}
+
+.book-card p{
+  font-size:12px;
+  color:#555;
+  margin:0;
+}
+
+/* FOOTER */
+footer{
+  margin-top:30px;
+  background:#0f4d3a;
+  color:#cfe8de;
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="https://i.ibb.co.com/hRVp3h69/Whats-App-Image-2026-01-30-at-08-29-04.jpg">
+  <h1>E-Perpustakaan<br>SILAR PKBM Ar-Raudhoh</h1>
+</header>
+
+<div class="container">
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Cari judul buku..." onkeyup="filterBooks()">
+  </div>
+
+  <div class="category">
+    <button onclick="filterCategory('Semua')" class="active">Semua</button>
+    <button onclick="filterCategory('Paket A')">Paket A</button>
+    <button onclick="filterCategory('Paket B')">Paket B</button>
+    <button onclick="filterCategory('Paket C')">Paket C</button>
+  </div>
+
+  <div class="book-grid" id="bookList">
+
+    <!-- SIMULASI DATA -->
+    <div class="book-card" data-category="Paket B" onclick="location.href='detail-buku.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png">
+      <h4>Bahasa Indonesia</h4>
+      <p>Paket B</p>
+    </div>
+
+    <div class="book-card" data-category="Paket C" onclick="location.href='detail-buku.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png">
+      <h4>Matematika</h4>
+      <p>Paket C</p>
+    </div>
+
+    <div class="book-card" data-category="Paket A" onclick="location.href='detail-buku.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png">
+      <h4>IPA Dasar</h4>
+      <p>Paket A</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 PKBM Ar-Raudhoh | E-Perpustakaan Digital
+</footer>
+
+<script>
+function filterCategory(category){
+  const books = document.querySelectorAll(".book-card");
+  const buttons = document.querySelectorAll(".category button");
+
+  buttons.forEach(btn=>btn.classList.remove("active"));
+  event.target.classList.add("active");
+
+  books.forEach(book=>{
+    if(category === "Semua" || book.dataset.category === category){
+      book.style.display="block";
+    }else{
+      book.style.display="none";
+    }
+  });
+}
+
+function filterBooks(){
+  const keyword = document.getElementById("search").value.toLowerCase();
+  const books = document.querySelectorAll(".book-card");
+
+  books.forEach(book=>{
+    const title = book.querySelector("h4").innerText.toLowerCase();
+    if(title.includes(keyword)){
+      book.style.display="block";
+    }else{
+      book.style.display="none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Siswa - PKBM Taruna Kencana</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+/* LOGIN */
+#loginPage{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9800,#ff5722);
+}
+
+.login-box{
+  background:white;
+  padding:30px;
+  width:320px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+.login-box h2{
+  margin-bottom:20px;
+  color:#ff5722;
+}
+
+.login-box input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+.login-box button{
+  width:100%;
+  padding:10px;
+  background:#ff5722;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.login-box button:hover{
+  background:#e64a19;
+}
+
+/* DASHBOARD */
+#dashboard{
+  display:none;
+  height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#ff5722;
+  color:white;
+  height:100%;
+  position:fixed;
+  padding:20px 10px;
+  transition:0.3s;
+}
+
+.sidebar h1{
+  font-size:18px;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.sidebar button{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border:none;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  text-align:left;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.sidebar button:hover{
+  background:rgba(255,255,255,0.3);
+}
+
+/* CONTENT */
+.content{
+  margin-left:240px;
+  height:100vh;
+  padding:10px;
+}
+
+iframe{
+  width:100%;
+  height:100%;
+  border:none;
+  border-radius:10px;
+  background:white;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .sidebar{
+    position:absolute;
+    left:-240px;
+  }
+  .sidebar.active{
+    left:0;
+  }
+  .content{
+    margin-left:0;
+  }
+  .menu-toggle{
+    display:block;
+  }
+}
+
+.menu-toggle{
+  display:none;
+  background:#ff5722;
+  color:white;
+  padding:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>Login Siswa</h2>
+    <input type="text" id="username" placeholder="NIS / Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Masuk</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<div class="sidebar" id="sidebar">
+  <h1>PKBM TARUNA<br>KENCANA</h1>
+
+  <button onclick="show('kelas')">📚 Kelas Digital</button>
+  <button onclick="show('materi')">📖 Materi</button>
+  <button onclick="show('absen')">📝 Cek Absen</button>
+  <button onclick="show('ujian')">🧪 E-Ujian</button>
+  <button onclick="show('rapor')">📊 E-Rapor</button>
+  <button onclick="show('profil')">👤 Profil</button>
+  <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<div class="content">
+  <div class="menu-toggle" onclick="toggleMenu()">☰ Menu</div>
+  <div id="contentArea"></div>
+</div>
+
+</div>
+
+<script>
+
+// CEK LOGIN SAAT REFRESH
+if(localStorage.getItem("loginSiswa")){
+  showDashboard();
+}
+
+// SAMPLE USER (nanti bisa ganti dari Excel/GSHEET)
+const userSample = {
+  username:"12345",
+  password:"12345",
+  nama:"Ahmad Fauzi",
+  kelas:"Paket C"
+};
+
+function login(){
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user===userSample.username && pass===userSample.password){
+    localStorage.setItem("loginSiswa", JSON.stringify(userSample));
+    showDashboard();
+  }else{
+    alert("Username atau Password salah!");
+  }
+}
+
+function showDashboard(){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("dashboard").style.display="flex";
+  show('kelas'); // default
+}
+
+function logout(){
+  localStorage.removeItem("loginSiswa");
+  location.reload();
+}
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("active");
+}
+
+// === LOAD IFRAME ===
+function show(menu){
+
+  let url = "";
+
+  if(menu==="kelas"){
+    url = "https://sites.google.com/view/netgameedu/home";
+  }
+
+  if(menu==="materi"){
+    url = "https://www.siberkencana.my.id/e-materi";
+  }
+
+  if(menu==="absen"){
+    url = "https://www.siberkencana.my.id/rekapabsen";
+  }
+
+  if(menu==="ujian"){
+    url = "https://www.siberkencana.my.id/e-ujian";
+  }
+
+  if(menu==="rapor"){
+    url = "https://www.siberkencana.my.id/e-rapor";
+  }
+
+  if(menu==="profil"){
+    let data = JSON.parse(localStorage.getItem("loginSiswa"));
+    document.getElementById("contentArea").innerHTML = `
+      <div style="padding:20px;background:white;border-radius:10px">
+        <h2>Profil Siswa</h2>
+        <p><b>Nama:</b> ${data.nama}</p>
+        <p><b>Kelas:</b> ${data.kelas}</p>
+        <p><b>Username:</b> ${data.username}</p>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById("contentArea").innerHTML = `
+    <iframe src="${url}" style="min-height:80vh;"></iframe>
+  `;
+}
+
+</script>
+
+</body>
+</html>

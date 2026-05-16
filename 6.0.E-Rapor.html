@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Rapor SILAR PKBM Ar-Raudhoh</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#0f4d3a,#1b7a5a);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.login-box{
+  background:#fff;
+  width:95%;
+  max-width:400px;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  text-align:center;
+}
+
+.login-box img{
+  width:80px;
+  margin-bottom:10px;
+}
+
+.login-box h2{
+  margin:5px 0 20px;
+  color:#1b7a5a;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  background:#1b7a5a;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:#0f4d3a;
+}
+
+.footer{
+  margin-top:15px;
+  font-size:12px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <img src="https://i.ibb.co.com/hRVp3h69/Whats-App-Image-2026-01-30-at-08-29-04.jpg">
+
+  <h2>E-Rapor<br>SILAR PKBM Ar-Raudhoh</h2>
+
+  <input type="text" id="username" placeholder="Masukkan NIS / Username">
+  <input type="password" id="password" placeholder="Masukkan Password">
+
+  <select id="jenjang">
+    <option value="">Pilih Jenjang</option>
+    <option>Paket A</option>
+    <option>Paket B</option>
+    <option>Paket C</option>
+  </select>
+
+  <select id="kelas">
+    <option value="">Pilih Kelas</option>
+    <option>7</option>
+    <option>8</option>
+    <option>9</option>
+    <option>10</option>
+    <option>11</option>
+    <option>12</option>
+  </select>
+
+  <button onclick="login()">Masuk E-Rapor</button>
+
+  <div class="footer">
+    © 2026 PKBM Ar-Raudhoh
+  </div>
+
+</div>
+
+<script>
+function login(){
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+  const jenjang = document.getElementById("jenjang").value;
+  const kelas = document.getElementById("kelas").value;
+
+  if(user && pass && jenjang && kelas){
+    // simulasi login berhasil
+    window.location.href = "4.1.IsiE-Ujian.html";
+  }else{
+    alert("Harap lengkapi semua data!");
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KELAS DIGITAL
+</title>
+
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background:#f4f6f8;
+  margin:0;
+}
+header{
+  background:#0f4d3a;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:16px;
+}
+.card{
+  background:#fff;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:20px;
+  box-shadow:0 3px 8px rgba(0,0,0,.08);
+}
+h2{margin-top:0;color:#333}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+th{
+  background:#f0f2f5;
+}
+tr:hover{background:#f9fafb}
+
+.btn-group{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+}
+.btn{
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  cursor:pointer;
+  color:#fff;
+}
+.btn-kelas{background:#27ae60}
+.btn-live{background:#e67e22}
+.btn-absen{background:#2f80ed}
+.btn:hover{opacity:.9}
+
+.badge{
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:12px;
+  color:#fff;
+}
+.paket{background:#8e44ad}
+.online{background:#27ae60}
+.offline{background:#7f8c8d}
+
+footer{
+  text-align:center;
+  font-size:12px;
+  color:#777;
+  margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>KELAS DIGITAL</h1>
+  <p>PKBM AR RAUDHAH</p>
+</header>
+
+<div class="container">
+
+<div align="center" class="card">
+  <h2>Masuk Kelas</h2>
+
+  <a href="LINK GOOGLE MEET"
+     style="display:inline-block;color:white;background:#0D1A63;padding:10px 16px;
+     text-decoration:none;border-radius:6px;margin-bottom:10px;">
+     <b>Ikuti Kelas Online</b>
+  </a>
+
+  <a href="LINK YOUTUBE"
+     style="display:inline-block;color:white;background:#740A03;padding:10px 16px;
+     text-decoration:none;border-radius:6px;margin-bottom:10px;">
+     <b>Live Streaming</b>
+  </a>
+
+  <a href="LINK ABSEN"
+     style="display:inline-block;color:white;background:#E67E22;padding:10px 16px;
+     text-decoration:none;border-radius:6px;">
+     <b>Absensi</b>
+  </a>
+</div>
+
+
+<div class="card">
+  <h2 id="judulTanggal">📅 Jadwal Hari Ini</h2>
+
+  <table id="jadwal">
+    <thead>
+      <tr>
+        <th>Jenjang</th>
+        <th>Hari</th>
+        <th>Mata Pelajaran</th>
+        <th>Tutor</th>
+        <th>Pukul</th>
+        <th>Metode</th>
+        <th>Tugas</th>
+        <th>Operator</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="8">Memuat jadwal...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<footer>
+  © 2026 Siberkencana
+</footer>
+
+<script>
+// =======================
+// GANTI LINK CSV DI SINI
+// =======================
+const csvUrl = "link fetch ksongan"
+// tanggal hari ini (YYYY-MM-DD)
+const today = new Date().toISOString().slice(0,10);
+document.getElementById("judulTanggal").innerText =
+  "📅 Jadwal Tanggal " + today;
+
+fetch(csvUrl)
+.then(res=>{
+  if(!res.ok) throw new Error("CSV tidak bisa diakses");
+  return res.text();
+})
+.then(text=>{
+  if(text.includes("<html")) throw new Error("Link bukan CSV publik");
+
+  const rows = text.trim().split("\n").slice(1);
+  const tbody = document.querySelector("#jadwal tbody");
+  tbody.innerHTML = "";
+
+  let ada = false;
+
+  rows.forEach(r=>{
+    const c = r.split(",").map(x=>x.replace(/\"/g,"").trim());
+
+    // c[2] = Tanggal
+    if(c[2] === today){
+      ada = true;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="badge paket">${c[0]}</span></td>
+        <td>${c[1]}</td>
+        <td>${c[3]}</td>
+        <td>${c[4]}</td>
+        <td>${c[5]}</td>
+        <td>
+          <span class="badge ${c[6].toLowerCase()==='online'?'online':'offline'}">
+            ${c[6]}
+          </span>
+        </td>
+        <td>${c[7]}</td>
+        <td>${c[8]}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  });
+
+  if(!ada){
+    tbody.innerHTML =
+      "<tr><td colspan='8'>📭 Tidak ada jadwal hari ini</td></tr>";
+  }
+})
+.catch(err=>{
+  document.querySelector("#jadwal tbody").innerHTML =
+    `<tr><td colspan='8'>❌ ${err.message}</td></tr>`;
+});
+</script>
+
+</body>
+</html>

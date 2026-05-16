@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKBM Ar-Raudhoh | LMS</title>
+
+<style>
+/* ===== BASE ===== */
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#f3f7f5;
+  color:#333;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(135deg,#0f4d3a,#1b7a5a);
+  color:#fff;
+  padding:20px;
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.logo-wrap img{
+  width:60px;
+  height:auto;
+  display:block;
+}
+
+.title-wrap h1{
+  margin:0;
+  font-size:36px;
+}
+
+.title-wrap p{
+  margin:4px 0 0;
+  font-size:14px;
+  opacity:.9;
+}
+
+/* ===== CONTENT ===== */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:25px;
+}
+
+.video-box{
+  background:#fff;
+  border-radius:12px;
+  padding:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  will-change:transform;
+}
+
+.video-wrapper{
+  position:relative;
+  padding-top:56.25%;
+}
+
+.video-wrapper iframe{
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  border:none;
+}
+
+.section{
+  margin-top:35px;
+}
+
+.section h2{
+  color:#0f4d3a;
+  margin-bottom:15px;
+}
+
+.card-wrap{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:10px;
+  padding:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.card h3{
+  margin-top:0;
+  color:#1b7a5a;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:12px;
+  padding:12px 18px;
+  background:#1b7a5a;
+  color:#fff;
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+.btn:hover{
+  background:#0f4d3a;
+}
+
+/* ===== ABSENSI ===== */
+.absen{
+  background:#0f4d3a;
+  text-align:center;
+  padding:30px;
+  border-radius:12px;
+  color:#fff;
+}
+
+.absen a{
+  background:#fff;
+  color:#0f4d3a;
+  padding:14px 25px;
+  border-radius:8px;
+  font-weight:bold;
+  text-decoration:none;
+  display:inline-block;
+  margin-top:15px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:40px;
+  background:#0f4d3a;
+  color:#cfe8de;
+  text-align:center;
+  padding:20px;
+}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+@media(max-width:768px){
+  .header-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .title-wrap h1{
+    font-size:28px;
+  }
+
+  .container{
+    padding:15px;
+  }
+
+  .video-box{
+    padding:10px;
+  }
+
+  .absen{
+    padding:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="https://i.ibb.co.com/hRVp3h69/Whats-App-Image-2026-01-30-at-08-29-04.jpg" alt="Logo PKBM Ar-Raudhoh">
+    </div>
+    <div class="title-wrap">
+      <h1>SILAR</h1>
+      <p>Smart Learning PKBM Ar Raudhah</p>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <h2 align="center">MATERI PERTEMUAN KE-2 <br> Bahasa Indonesia</h2>
+
+  <div class="video-box">
+    <div class="video-wrapper">
+      <iframe 
+        src="https://www.youtube.com/embed/VIDEO_ID_KAMU"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Materi & Tugas</h2>
+    <div class="card-wrap">
+      <div class="card">
+        <h3>Modul Pembelajaran Bahasa Indonesia</h3>
+        <p>Pertemuan Ke-2 : "Membuat Cerpen"</p>
+        <a href="https://drive.google.com/file/d/FILE_ID" class="btn" target="_blank">Download Materi</a>
+        <a href="https://drive.google.com/file/d/FILE_ID" class="btn" target="_blank">Kerjakan Tugas</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="absen">
+      <h1>Absensi Online</h1>
+      <p>Silakan isi absensi kehadiran hari ini</p>
+      <a href="https://link-absensi-kamu.com" target="_blank">Isi Absensi</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 PKBM Ar Raudhah
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILAR AR-RAUDHOH</title>
+
+<style>
+header{
+  background:linear-gradient(135deg,#00cd07,#105e00);
+  color:#fff;
+  padding:25px 20px;
+}
+
+/* NAV CONTAINER */
+.nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* KIRI (LOGO + TEXT) */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.logo-wrap img{
+  width:65px;
+  height:auto;
+}
+
+/* TEXT AREA */
+.logo-text{
+  display:flex;
+  flex-direction:column;
+}
+
+/* SILAR */
+.logo{
+  font-size:28px;
+  font-weight:bold;
+  line-height:1;
+}
+
+/* PKBM */
+.sub-logo{
+  margin:3px 0 0 0;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+/* ALAMAT */
+.alamat{
+  font-size:11px;
+  margin-top:6px;
+  opacity:0.9;
+}
+
+/* BUTTON */
+.btn{
+  background:#fff;
+  color:#0a6500;
+  padding:10px 18px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+}
+.hero{
+  max-width:1100px;
+  margin:auto;
+  padding:50px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.hero h1{
+  font-size:34px;
+  color:#045c02;
+}
+.hero p{
+  font-size:16px;
+  line-height:1.6;
+}
+.hero-actions a{
+  display:inline-block;
+  margin-top:15px;
+  margin-right:10px;
+  padding:12px 20px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.primary{
+  background:#046b12;
+  color:#fff;
+}
+.secondary{
+  border:2px solid #046b12;
+  color:#046b12;
+}
+.card-wrap{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:10px;
+  padding:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+.card h3{
+  color:#046b12;
+}
+footer{
+  background:#222;
+  color:#bbb;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+}
+@media(max-width:768px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+
+    <div class="brand">
+      <div class="logo-wrap">
+        <img src="https://i.ibb.co.com/hRVp3h69/Whats-App-Image-2026-01-30-at-08-29-04.jpg" 
+        alt="Logo PKBM Ar-Raudhoh">
+      </div>
+
+      <div class="logo-text">
+        <div class="logo">SILAR</div>
+        <div class="sub-logo">PKBM AR-RAUDHAH</div>
+        <div class="alamat">
+          Dusun Pon RT 004 / RW 002 Desa Ciniru Kecamatan Jalaksana  Kabupaten Kuningan 45554
+        </div>
+      </div>
+    </div>
+
+    <a href="https://sites.google.com/view/silar3/kelas" class="btn">Mulai Belajar</a>
+
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <h1>SELAMAT DATANG DI SILAR</h1>
+    <p align="justify">
+     SILAR (Smart Learning Ar Raudhah) adalah inovasi digital PKBM Ar Raudhah untuk mempermudah proses belajar mengajar.
+Dengan SILAR, pembelajaran menjadi lebih fleksibel, efektif, dan menyenangkan.
+Kami hadir untuk mendukung warga belajar dalam meningkatkan ilmu, keterampilan, dan semangat belajar sepanjang hayat.
+    </p>
+    <div class="hero-actions">
+      <a href="https://sites.google.com/view/silar3/kelas" class="primary">Mulai Belajar</a>
+      <a href="https://sites.google.com/view/silar3/menu" class="secondary">Menu</a>
+    </div>
+  </div>
+
+  <div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" 
+         alt="LMS"
+         style="width:100%;max-width:380px">
+  </div>
+</section>
+
+<section class="card-wrap">
+  <div class="card">
+    <h3>📚 Materi Online</h3>
+    <p>Akses modul belajar kapan saja dan di mana saja.</p>
+  </div>
+  <div class="card">
+    <h3>🕒 Jadwal Realtime</h3>
+    <p>Jadwal otomatis sesuai hari dan tanggal.</p>
+  </div>
+  <div class="card">
+    <h3>📝 Tugas & Absensi</h3>
+    <p>Pengumpulan tugas dan absensi online.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 SILAR • PKBM Ar Raudhah
+</footer>
+
+</body>
+</html>
